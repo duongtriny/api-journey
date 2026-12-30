@@ -11,7 +11,6 @@ const knex = db({
 const customerTable = 'customers';
 const addressTable = 'addresses';
 import axios from 'axios';
-import { name } from 'ejs';
 
 export const createCustomer = async (req, res) => {
     const ajv = new Ajv();

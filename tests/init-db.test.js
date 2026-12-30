@@ -7,6 +7,7 @@ process.env.DB_CONNECTION = 'postgres://test:test@localhost:5432/testdb';
 resetMockState({
   knexConfig: null,
   tables: [],
+  existingTables: new Set(),
   shouldThrow: false,
 });
 
@@ -17,7 +18,13 @@ registerVirtualModules({
       globalThis.__TEST_MOCKS__.knexConfig = config;
       return {
         schema: {
-          async createTableIfNotExists(tableName, builder) {
+          async hasTable(tableName) {
+            if (globalThis.__TEST_MOCKS__.shouldThrow) {
+              throw new Error('DB connection failed');
+            }
+            return globalThis.__TEST_MOCKS__.existingTables.has(tableName);
+          },
+          async createTable(tableName, builder) {
             if (globalThis.__TEST_MOCKS__.shouldThrow) {
               throw new Error('DB connection failed');
             }
@@ -46,6 +53,7 @@ const { default: init } = await import('../init-db.js');
 describe('init-db.js (current behaviors)', () => {
   beforeEach(() => {
     globalThis.__TEST_MOCKS__.tables = [];
+    globalThis.__TEST_MOCKS__.existingTables = new Set();
     globalThis.__TEST_MOCKS__.shouldThrow = false;
   });
 
@@ -94,6 +102,14 @@ describe('init-db.js (current behaviors)', () => {
       { type: 'primary', cols: ['id'] },
       { type: 'foreign', col: 'customerId', ref: 'customers.id' },
     ]);
+  });
+
+  it('skips creating tables that already exist', async () => {
+    globalThis.__TEST_MOCKS__.existingTables = new Set(['customers', 'addresses']);
+
+    await init();
+
+    assert.equal(globalThis.__TEST_MOCKS__.tables.length, 0);
   });
 
   it('silently swallows database errors during init (current quirk)', async () => {

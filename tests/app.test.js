@@ -57,9 +57,11 @@ registerVirtualModules({
     export default function db() {
       return {
         schema: {
-          async createTableIfNotExists() {
+          async hasTable() {
             globalThis.__TEST_MOCKS__.initCalled += 1;
+            return false;
           },
+          async createTable() {},
         },
       };
     }

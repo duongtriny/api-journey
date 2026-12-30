@@ -186,8 +186,5 @@ All require `Authorization: Bearer <token>`.
 4. **No JWT error-handling middleware (`index.js`):** Missing or invalid tokens trigger Express's default HTML error handler instead of returning a structured JSON `401 Unauthorized` response.
 
 ### OpenAPI (`swagger.yml`) vs Implementation Drift
-- **Undocumented endpoints:** `/`, `/api/v1-v5/countries`, `/api/upload`, and `/api/download/:filename` are not in `swagger.yml`.
-- **Missing security scheme:** `swagger.yml` does not declare Bearer JWT authentication for protected routes.
 - **Unimplemented business rules:** `swagger.yml` states users must be at least 18 years old (`birthday`) and `phone` must be unique; the code does not check age and enforces a composite unique constraint on `(email, phone)` rather than `phone` alone.
 - **Response message mismatches:** Code returns `"Customer created"` / `"Customer updated"` / `"Customer deleted"`, while `swagger.yml` specifies `"User created"` / `"User Updated"` / `"User deleted"`.
-- **Missing path parameters:** `GET /api/user/{id}` and `PUT /api/user/{id}` omit the `id` parameter definition in `swagger.yml` (present only on `DELETE`).

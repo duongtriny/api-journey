@@ -10,7 +10,7 @@
               "equals": {
                 "path": "/get-card-info-by-type",
                 "query": {
-                  "type": "SLIVER"
+                  "type": "SILVER"
                 },
                 "headers": {
                   "api-key": "a-private-key"
@@ -26,7 +26,7 @@
                   "Content-Type": "application/json"
                 },
                 "body": {
-                  "cardColor": "Sliver",
+                  "cardColor": "Silver",
                   "textColor": "Black",
                   "material": "Plastic"
                 }
